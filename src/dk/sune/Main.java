@@ -3,7 +3,7 @@ package dk.sune;
 
 public class Main {
 
-	static int TRANSACTIONS_PER_CUSTOMER = 100;
+	static int TRANSACTIONS_PER_CUSTOMER = 3;
 	static Bank bank = new Bank();
 
 	static long t1;
@@ -13,13 +13,13 @@ public class Main {
 	public static void main(String[] args) {
 		t1 = System.currentTimeMillis();
 
-		a = new Thread(new Customer(10, 0, "A"));
+		a = new Thread(new Customer(10, 1, "A", TRANSACTIONS_PER_CUSTOMER, bank));
 		a.start();
-		b = new Thread(new Customer(-10, 2, "B"));
+		b = new Thread(new Customer(-10, 3, "B", TRANSACTIONS_PER_CUSTOMER, bank));
 		b.start();
-		c = new Thread(new Customer(1, 4, "C"));
+		c = new Thread(new Customer(1, 2, "C", TRANSACTIONS_PER_CUSTOMER, bank));
 		c.start();
-		d = new Thread(new Customer(-1, 6, "D"));
+		d = new Thread(new Customer(-1, 5, "D", TRANSACTIONS_PER_CUSTOMER, bank));
 		d.start();
 
 		new UpdateStatus().run();
@@ -28,38 +28,7 @@ public class Main {
 
 	}
 
-	static class Customer implements Runnable {
-		private int amount;
-		private int waitingTime;
-		private String name;
 
-		public Customer(int amount, int waitingTime, String name) {
-			this.name = name;
-			this.amount = amount;
-			this.waitingTime = waitingTime;
-		}
-
-		public void run() {
-			for (int i = 0; i < TRANSACTIONS_PER_CUSTOMER; i++) {
-				//
-				System.out.println("Customer " + name + " Transaction no. " + (1 + i));
-				System.out.println("\t" + name + ": Account balance: " + bank.getBalance());
-				//int balance = bank.getBalance();
-
-				try {
-					Thread.sleep(waitingTime);
-				} catch (Exception e) {
-				}
-
-				//bank.account = balance + amount;
-				bank.transfer(amount);
-				System.out.println("\t" + name + ": I deposited " + amount + " new balance: " + bank.account);
-
-
-			}
-			System.out.println("Customer " + name + " finished");
-		}
-	}
 
 	static class UpdateStatus extends Thread {
 		@Override
@@ -76,13 +45,19 @@ public class Main {
 
 					break;
 				}
-				try {
-					Thread.sleep(100);
-				} catch (Exception e) {
-				}
+				//sleep(100);
+
 			}
 
 
 		}
+		void sleep(int millis){
+			try {
+				Thread.sleep(millis);
+			} catch (Exception e) {
+			}
+		}
 	}
-}
+
+	}
+
