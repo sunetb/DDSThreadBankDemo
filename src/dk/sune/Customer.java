@@ -17,14 +17,11 @@ class Customer implements Runnable {
 
     public void run() {
         for (int i = 0; i < noOfTransactions; i++) {
-            //
             System.out.println("Customer " + name + " Transaction no. " + (1 + i) +
                     " : Balance: " + bank.getBalance());
 
             //int tempbalance = bank.getBalance();
-
             sleep(waitingTime);
-
             //bank.account = tempbalance + amount;
             bank.transfer(amount);
             System.out.println("\t" + name + ": I deposited " + amount + " new balance: " + bank.account);

@@ -3,15 +3,15 @@ package dk.sune;
 
 public class Main {
 
-	static int TRANSACTIONS_PER_CUSTOMER = 3;
+	static int TRANSACTIONS_PER_CUSTOMER = 1000;
 	static Bank bank = new Bank();
 
-	static long t1;
-	static long t2;
+	static long time1;
+	static long time2;
 	static Thread a, b, c, d;
 
 	public static void main(String[] args) {
-		t1 = System.currentTimeMillis();
+		time1 = System.currentTimeMillis();
 
 		a = new Thread(new Customer(10, 1, "A", TRANSACTIONS_PER_CUSTOMER, bank));
 		a.start();
@@ -23,29 +23,23 @@ public class Main {
 		d.start();
 
 		new UpdateStatus().run();
-
-
-
 	}
-
-
 
 	static class UpdateStatus extends Thread {
 		@Override
 		public void run() {
-			super.run();
 			while (true) {
 				if (!a.isAlive() && !b.isAlive() && !c.isAlive() && !d.isAlive()) {
 					System.out.println("==============================================");
 					System.out.println("Final balance: " + bank.getBalance());
-					t2 = System.currentTimeMillis();
-					int tSeconds = (int) (t2 - t1) / (1000);
+					time2 = System.currentTimeMillis();
+					int tSeconds = (int) (time2 - time1) / (1000);
 					System.out.println("Seconds: " + tSeconds);
 					System.out.println("==============================================");
 
 					break;
 				}
-				//sleep(100);
+				sleep(100);
 
 			}
 
